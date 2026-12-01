@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/dbConnect";
 import { ObjectId } from "mongodb";
 import { requireAdmin } from "@/lib/adminGuard";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
 
 // Public GET for site visitors (articles, faqs, hero)
 export async function GET(req: NextRequest) {
@@ -23,6 +24,9 @@ export async function POST(req: NextRequest) {
   const auth = await requireAdmin();
   if (!auth.authorized) return auth.response!;
 
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
+
   const { type, ...body } = await req.json();
   try {
     const collection = await dbConnect(type === "articles" ? "articles" : type === "faqs" ? "faqs" : "hero");
@@ -38,6 +42,9 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   const auth = await requireAdmin();
   if (!auth.authorized) return auth.response!;
+
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
 
   const { type, id, ...updates } = await req.json();
   try {
@@ -57,6 +64,9 @@ export async function PATCH(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const auth = await requireAdmin();
   if (!auth.authorized) return auth.response!;
+
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
 
   const { searchParams } = new URL(req.url);
   const type = searchParams.get("type");

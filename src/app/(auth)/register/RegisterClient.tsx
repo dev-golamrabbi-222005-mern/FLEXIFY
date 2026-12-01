@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import SocialButtons from "@/components/auth/SocialButtons";
 import { registerUser } from "@/lib/actions/auth";
@@ -10,10 +10,16 @@ import { toast } from "react-toastify";
 import { signIn } from "next-auth/react";
 import { RegisterFormFields } from "@/components/auth/RegisterFormFields";
 
+interface RegisterFormValues {
+  name: string;
+  phone: string;
+  email: string;
+  password: string;
+}
+
 export default function RegisterClient() {
   const [agree, setAgree] = useState(false);
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
 
@@ -21,9 +27,9 @@ export default function RegisterClient() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm<RegisterFormValues>();
 
-  const handleRegister = async (data: any) => {
+  const handleRegister = async (data: RegisterFormValues) => {
     if (!agree) {
       toast.error("You must agree to the Terms & Conditions");
       return;
@@ -31,7 +37,7 @@ export default function RegisterClient() {
 
     const payload = {
       ...data,
-      profileImage: uploadedImageUrl || "",
+      imageUrl: uploadedImageUrl || "",
     };
 
     const result = await registerUser(payload);
@@ -46,7 +52,7 @@ export default function RegisterClient() {
 
       if (signInResult?.ok) {
         toast.success(result.message);
-        router.push(callbackUrl);
+        window.location.assign(callbackUrl);
       }
     } else {
       toast.error(result.message);

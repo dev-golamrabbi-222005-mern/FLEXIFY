@@ -3,6 +3,7 @@ import { dbConnect } from "@/lib/dbConnect";
 import { ObjectId } from "mongodb";
 import { pusherServer } from "@/lib/pusher";
 import { requireAdmin } from "@/lib/adminGuard";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
 import { toSafeObjectId } from "@/lib/security/sanitize";
 
 export const GET = async (req: NextRequest) => {
@@ -30,6 +31,9 @@ export const GET = async (req: NextRequest) => {
 export const PATCH = async (req: NextRequest) => {
   const auth = await requireAdmin();
   if (!auth.authorized) return auth.response!;
+
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
 
   try {
     const { id, status } = await req.json();

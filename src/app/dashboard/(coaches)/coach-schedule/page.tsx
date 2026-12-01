@@ -18,42 +18,52 @@ export default function CoachSchedule() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data: trainees = [] } = useQuery({
-    queryKey: ["trainees"],
+    queryKey: ["trainees", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/coach-users?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: sessions = [], refetch: refetchSession } = useQuery({
-    queryKey: ["sessions"],
+    queryKey: ["sessions", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/sessions?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: upcomingSessions = [], refetch: refetchUpcoming } = useQuery({
-    queryKey: ["upcomingSessions"],
+    queryKey: ["upcomingSessions", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/sessions/upcoming?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const handleAddSession = async (data: SessionFormData) => {
-    const payload = {
-      ...data,
-      day: Number(data.day),
-      month: Number(data.month),
-      year: Number(data.year),
-    };
-    const res = await axios.post(`/api/coach/sessions/add`, payload);
-    refetchSession();
-    refetchUpcoming();
-    if (res.data.acknowledged) toast.success("Session added successfully");
-    else toast.error("Failed to add session");
-    setIsModalOpen(false);
+    try {
+      const payload = {
+        ...data,
+        day: Number(data.day),
+        month: Number(data.month),
+        year: Number(data.year),
+      };
+      const res = await axios.post(`/api/coach/sessions/add`, payload);
+      refetchSession();
+      refetchUpcoming();
+      if (res.data.acknowledged) toast.success("Session added successfully");
+      else toast.error("Failed to add session");
+      setIsModalOpen(false);
+    } catch (err) {
+      const msg = axios.isAxiosError<{ message?: string }>(err)
+        ? err.response?.data?.message || "Failed to add session"
+        : "Failed to add session";
+      toast.error(msg);
+    }
   };
 
   const formatTime12h = (time24: string) => {

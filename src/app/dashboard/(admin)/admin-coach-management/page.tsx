@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { getApiErrorMessage } from "@/lib/apiError";
 import { Coach, AnalyticsData, UpdateStatusParams } from "@/types/coach";
 import CoachManagementTable from "@/components/dashboard/admin/CoachManagementTable";
 
@@ -35,7 +36,7 @@ export default function AdminCoachCenter() {
       queryClient.invalidateQueries({ queryKey: ["coach-analytics"] });
       toast.success(`Coach ${variables.status} successfully`);
     },
-    onError: () => toast.error("Action failed"),
+    onError: (err) => toast.error(getApiErrorMessage(err, "Action failed")),
   });
 
   const filteredCoaches = useMemo(() => {

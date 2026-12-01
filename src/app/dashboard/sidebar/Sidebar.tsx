@@ -34,7 +34,11 @@ function SidebarContent({ onClose }: { onClose: () => void }) {
   const userRole = dbUser?.role || "user";
   const userStatus = dbUser?.status || "approved";
   const userName = dbUser?.name || "User";
-  const userImage = dbUser?.image || session?.user?.image;
+  const userImage =
+    dbUser?.profileImage ||
+    dbUser?.imageUrl ||
+    dbUser?.image ||
+    session?.user?.image;
   const userInitial = userName.charAt(0).toUpperCase();
   const userPlan = (dbUser?.plan as PlanId) || "free";
 
@@ -85,8 +89,8 @@ function SidebarContent({ onClose }: { onClose: () => void }) {
 
       <div className="px-4 pb-5">
         <button
-          onClick={() => signOut()}
-          className="flex items-center gap-3 w-full px-4 py-3 text-[var(--text-secondary)] hover:text-red-500 hover:bg-red-500/10 rounded-2xl transition-all group"
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          className="flex items-center gap-3 w-full px-4 py-3 text-[var(--text-secondary)] hover:text-red-500 hover:bg-red-500/10 rounded-2xl transition-all group cursor-pointer"
         >
           <LogOut size={18} className="group-hover:text-red-500" />
           <span className="text-sm font-semibold">Log Out</span>

@@ -6,7 +6,6 @@ import * as z from "zod";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import Swal from "sweetalert2";
-import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
 const profileSchema = z.object({
@@ -27,8 +26,6 @@ const profileSchema = z.object({
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
 const FitnessProfileForm = () => {
-  const router = useRouter();
-  
   const mutation = useMutation({
     mutationFn: async (data: ProfileFormValues) => {
       const finalData = {
@@ -44,7 +41,7 @@ const FitnessProfileForm = () => {
     },
     onSuccess: () => {
       toast.success("Profile saved! You can complete other details from update profile later.");
-      router.push("/dashboard");
+      window.location.assign("/dashboard");
     },
     onError: (err: unknown) => {
       const message = axios.isAxiosError(err) ? err.response?.data?.message : "Something went wrong";

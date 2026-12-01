@@ -15,7 +15,7 @@ export function MockLoginSection({
         <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
           Want a Quick Look of Flexify?
         </span>
-        <span className="text-[11px] text-gray-400">Here's Demo Login</span>
+        <span className="text-[11px] text-gray-400">Here&apos;s Demo Login</span>
       </div>
       <div className="grid grid-cols-3 gap-2.5">
         {/* User Mock */}

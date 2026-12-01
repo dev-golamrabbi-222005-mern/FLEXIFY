@@ -4,6 +4,8 @@ import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { Clock, CheckCircle2, Loader2 } from "lucide-react";
+import { toast } from "react-toastify";
+import { getApiErrorMessage } from "@/lib/apiError";
 import ContactMessageCard, { ContactMessageItem } from "@/components/dashboard/admin/ContactMessageCard";
 
 export default function ContactRequests() {
@@ -37,6 +39,7 @@ export default function ContactRequests() {
         )
       );
     },
+    onError: (err) => toast.error(getApiErrorMessage(err, "Failed to update inquiry")),
     onSettled: (_, __, id) => setLoadingIds((prev) => prev.filter((item) => item !== id)),
   });
 

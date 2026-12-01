@@ -1,7 +1,8 @@
 // app/dashboard/DashboardLayoutClient.tsx
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import DashboardNavbar from "./Share/DashboardNavbar";
 import Sidebar from "./sidebar/Sidebar";
 import { useSession } from "next-auth/react";
@@ -16,19 +17,43 @@ export default function DashboardLayoutClient({
   children: React.ReactNode;
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const router = useRouter();
   const { data: session, status } = useSession();
 
-  const { data: dbUser, isLoading } = useQuery({
+  const {
+    data: dbUser,
+    isLoading,
+    isFetching,
+  } = useQuery({
     queryKey: ["currentUser", session?.user?.email],
     queryFn: async () => {
       if (!session?.user?.email) return null;
       const res = await axios.get(`/api/user/me?email=${session.user.email}`);
       return res.data;
     },
-    enabled: !!session?.user?.email,
+    enabled: status === "authenticated" && !!session?.user?.email,
   });
 
-  if (status === "loading" || isLoading) {
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace("/login");
+    } else if (
+      status === "authenticated" &&
+      !isLoading &&
+      !isFetching &&
+      dbUser === null
+    ) {
+      router.replace("/login");
+    }
+  }, [status, isLoading, isFetching, dbUser, router]);
+
+  if (
+    status === "loading" ||
+    status === "unauthenticated" ||
+    isLoading ||
+    (status === "authenticated" && isFetching && !dbUser) ||
+    !dbUser
+  ) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[var(--bg-primary)]">
         <Loader2
@@ -38,10 +63,6 @@ export default function DashboardLayoutClient({
         />
       </div>
     );
-  }
-
-  if (!dbUser) {
-    return <RoleSelectionModal email={session?.user?.email || ""} />;
   }
 
   if (dbUser.role === "" && dbUser.status === "pending") {
@@ -76,26 +97,22 @@ export default function DashboardLayoutClient({
     );
   }
 
-  if (dbUser.role === "") {
+  // Only show role selection for authenticated, newly registered users with no role assigned yet
+  if (dbUser.role === "" && dbUser.status === "none") {
     return <RoleSelectionModal email={session?.user?.email || ""} />;
   }
 
   return (
-    // ❶ h-screen + overflow-hidden — locks the whole layout to viewport height
     <div className="h-screen overflow-hidden flex flex-col bg-[var(--bg-primary)]">
-      {/* Navbar — fixed at top, never scrolls */}
       <DashboardNavbar
         sidebarOpen={sidebarOpen}
         onMenuToggle={() => setSidebarOpen((o) => !o)}
         user={dbUser}
       />
 
-      {/* ❷ flex-1 + overflow-hidden — fills remaining height, clips children */}
       <div className="flex flex-1 overflow-hidden">
-        {/* ❸ Sidebar — h-full keeps it exactly as tall as this row */}
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        {/* ❹ Only this scrolls — sidebar stays put */}
         <main className="flex-1 overflow-y-auto bg-[var(--bg-primary)] p-4 md:px-6 md:py-8 lg:px-8 lg:py-10">
           {children}
         </main>

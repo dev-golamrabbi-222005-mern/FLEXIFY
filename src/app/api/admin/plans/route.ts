@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/dbConnect";
 import { ObjectId } from "mongodb";
 import { requireAdmin } from "@/lib/adminGuard";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
 
 export async function GET() {
   const auth = await requireAdmin();
@@ -20,6 +21,9 @@ export async function GET() {
 export async function PATCH(req: NextRequest) {
   const auth = await requireAdmin();
   if (!auth.authorized) return auth.response!;
+
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
 
   try {
     const body = await req.json();

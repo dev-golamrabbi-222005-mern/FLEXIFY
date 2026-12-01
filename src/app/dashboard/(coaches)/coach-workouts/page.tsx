@@ -36,19 +36,21 @@ export default function CoachWorkouts() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data: workoutPlans = [], refetch: refetchPlans } = useQuery<WorkoutPlan[]>({
-    queryKey: ["workout_plans"],
+    queryKey: ["workout_plans", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/workout-plans?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: coachUsers = [], refetch: refetchClients } = useQuery<CoachUser[]>({
-    queryKey: ["coachUsers"],
+    queryKey: ["coachUsers", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/coach-users?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: exercises = [], refetch: refetchExercises } = useQuery<Exercise[]>({

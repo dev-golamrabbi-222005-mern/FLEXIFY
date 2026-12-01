@@ -5,10 +5,9 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/axios";
 import { useSession } from "next-auth/react";
 import { Video, MessageSquare, ShieldCheck, Star } from "lucide-react";
-import ChatBox from "../../components/live-chat/ChatBox";
+import ChatBox, { IMessage } from "../../components/live-chat/ChatBox";
 import { toast } from "react-toastify";
 import CoachReviewModal from "@/components/dashboard/coach/CoachReviewModal";
-import type { IMessage } from "@/types";
 
 interface ICoachRelation {
   _id: string;
@@ -16,7 +15,7 @@ interface ICoachRelation {
   userId: string;
   coachName?: string;
   coachEmail?: string;
-  messages?: any[];
+  messages?: IMessage[];
   status: string;
 }
 

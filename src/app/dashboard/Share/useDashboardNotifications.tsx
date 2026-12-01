@@ -15,14 +15,21 @@ export function useDashboardNotifications(user: { role: string; email: string } 
   const [showDrawer, setShowDrawer] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setNotifications(JSON.parse(saved));
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          setNotifications(JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn("Failed to load notifications from storage", e);
       }
-    } catch (e) {
-      console.warn("Failed to load notifications from storage", e);
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const saveNotifications = (items: NotificationItem[]) => {
@@ -92,8 +99,11 @@ export function useDashboardNotifications(user: { role: string; email: string } 
     userChannel.bind("new-update", handleNewNotification);
 
     return () => {
+      roleChannel.unbind("new-update", handleNewNotification);
+      userChannel.unbind("new-update", handleNewNotification);
       pusher.unsubscribe(roleChannelName);
       pusher.unsubscribe(userChannelName);
+      pusher.disconnect();
     };
   }, [user?.role, user?.email]);
 

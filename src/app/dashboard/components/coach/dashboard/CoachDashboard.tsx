@@ -23,27 +23,30 @@ export default function CoachDashboard({ name }: { name: string }) {
   };
 
   const { data: weeklyNewUsers } = useQuery({
-    queryKey: ["weeklyNewUsers"],
+    queryKey: ["weeklyNewUsers", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/new-users-weekly?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: todaySessions } = useQuery({
-    queryKey: ["todaySessions"],
+    queryKey: ["todaySessions", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/sessions/today?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: monthlyEarning } = useQuery({
-    queryKey: ["monthlyEarning"],
+    queryKey: ["monthlyEarning", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/earnings?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const { data: reviews = [] } = useQuery({
@@ -56,20 +59,21 @@ export default function CoachDashboard({ name }: { name: string }) {
 
   const avgRating =
     reviews.length > 0
-      ? (reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviews.length).toFixed(1)
+      ? (reviews.reduce((sum: number, r: { rating?: number }) => sum + (r.rating || 0), 0) / reviews.length).toFixed(1)
       : "0.0";
 
   const { data: trainees = [] } = useQuery({
-    queryKey: ["trainees"],
+    queryKey: ["trainees", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/coach-users?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const avgCompletionRate =
     trainees.length > 0
-      ? Math.round(trainees.reduce((sum: number, t: any) => sum + (t.progress | 0), 0) / trainees.length)
+      ? Math.round(trainees.reduce((sum: number, t: { progress?: number }) => sum + (t.progress || 0), 0) / trainees.length)
       : 0;
 
   const nextSession = todaySessions?.[0]?.time ? formatTime12h(todaySessions[0].time) : undefined;

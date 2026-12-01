@@ -5,6 +5,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import axios from "axios";
 import { Coach } from "@/types/coach";
+import { toast } from "react-toastify";
+import { getApiErrorMessage } from "@/lib/apiError";
 import UserManagementTable, { AdminUserItem } from "@/components/dashboard/admin/UserManagementTable";
 
 interface Plan {
@@ -39,7 +41,11 @@ export default function AdminDashboard() {
   const userStatusMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) =>
       await axios.patch("/api/admin/users", { id, status }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-users"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-users"] });
+      toast.success("User status updated");
+    },
+    onError: (err) => toast.error(getApiErrorMessage(err, "Failed to update user status")),
   });
 
   if ((usersLoading && !usersFetching) || coachesLoading || plansLoading) {

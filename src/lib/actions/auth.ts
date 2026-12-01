@@ -89,7 +89,7 @@ export const postUser = async (payload: UserPayload) => {
     phone: phone || "",
     imageUrl: imageUrl || "",
     password: hashedPassword,
-    role: (role === "coach" ? "" : (role || "user")) as DbUser["role"],       
+    role: (role || "") as DbUser["role"],
     status: (role === "coach" ? "pending" : "none") as DbUser["status"],
     updatedAt: new Date(),
   };

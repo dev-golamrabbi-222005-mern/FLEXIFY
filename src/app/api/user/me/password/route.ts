@@ -2,6 +2,7 @@ import { authOptions } from "@/lib/authOptions";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/dbConnect";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
 import bcrypt from "bcrypt";
 
 export async function PATCH(req: NextRequest) {
@@ -12,6 +13,8 @@ export async function PATCH(req: NextRequest) {
             {status: 401}
         );
     }
+    const demoBlocked = guardDemoMutation(session.user?.email);
+    if (demoBlocked) return demoBlocked;
     const {currentPassword, newPassword} = await req.json();
     const user = await dbConnect("users").findOne({
         email: session?.user?.email,

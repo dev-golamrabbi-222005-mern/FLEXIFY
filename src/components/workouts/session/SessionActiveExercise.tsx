@@ -89,6 +89,7 @@ export function SessionActiveExercise({
               src={imgSrc}
               alt={current.name}
               fill
+              sizes="(max-width: 768px) 100vw, 720px"
               className="object-cover"
               onError={() => {
                 if (imgIdx < (current.images?.length ?? 0) - 1) setImgIdx((i) => i + 1);

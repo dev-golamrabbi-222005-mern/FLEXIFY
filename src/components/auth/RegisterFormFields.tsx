@@ -5,9 +5,16 @@ import { UseFormRegister, FieldErrors } from "react-hook-form";
 import { FaUser, FaMobileAlt, FaEnvelope, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import ImageUpload from "@/components/ImageUpload";
 
+interface RegisterFormValues {
+  name: string;
+  phone: string;
+  email: string;
+  password: string;
+}
+
 interface RegisterFormFieldsProps {
-  register: UseFormRegister<any>;
-  errors: FieldErrors<any>;
+  register: UseFormRegister<RegisterFormValues>;
+  errors: FieldErrors<RegisterFormValues>;
   agree: boolean;
   onAgreeChange: (val: boolean) => void;
   onImageSuccess: (url: string) => void;

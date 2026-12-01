@@ -7,6 +7,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { Article, FAQ, MutationPayload, ContentType } from "@/types/content";
 import { toast } from "react-toastify";
+import { getApiErrorMessage } from "@/lib/apiError";
 import CreateArticleModal from "@/components/dashboard/admin/CreateArticleModal";
 import ContentArticlesList from "@/components/dashboard/admin/ContentArticlesList";
 import ContentFaqList from "@/components/dashboard/admin/ContentFaqList";
@@ -38,7 +39,7 @@ export default function AdminContentManagementPage() {
       toast.success("Content Updated Successfully");
       closeAndResetModal();
     },
-    onError: () => toast.error("Failed to save content"),
+    onError: (err) => toast.error(getApiErrorMessage(err, "Failed to save content")),
   });
 
   const deleteMutation = useMutation({
@@ -48,6 +49,7 @@ export default function AdminContentManagementPage() {
       queryClient.invalidateQueries();
       toast.error("Item Deleted");
     },
+    onError: (err) => toast.error(getApiErrorMessage(err, "Failed to delete item")),
   });
 
   const closeAndResetModal = () => {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
 import { dbConnect } from "@/lib/dbConnect";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
 
 interface UserDoc {
   _id?: string;
@@ -85,6 +86,9 @@ export async function PATCH(request: Request) {
       );
     }
 
+    const demoBlocked = guardDemoMutation(session.user.email);
+    if (demoBlocked) return demoBlocked;
+
     const body = await request.json();
 
     // Whitelist allowed profile fields to prevent privilege escalation (OWASP Mass Assignment)
@@ -93,6 +97,7 @@ export async function PATCH(request: Request) {
       "fullName",
       "phone",
       "imageUrl",
+      "profileImage",
       "bio",
       "location",
       "specialties",

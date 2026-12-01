@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/dbConnect";
 import { ObjectId, Filter } from "mongodb";
 import { requireAdmin } from "@/lib/adminGuard";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
 import { sanitizeRegex, toSafeObjectId } from "@/lib/security/sanitize";
 
 interface UserDocument {
@@ -56,6 +57,9 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 export async function PATCH(req: NextRequest): Promise<NextResponse> {
   const auth = await requireAdmin();
   if (!auth.authorized) return auth.response!;
+
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
 
   try {
     const body: UpdateStatusBody = await req.json();

@@ -93,5 +93,5 @@ export interface UserRoutine {
   routineId?: string;
   name: string;
   planName?: string;
-  exercises?: any[];
+  exercises?: Array<{ id?: string; _id?: string; name: string }>;
 }

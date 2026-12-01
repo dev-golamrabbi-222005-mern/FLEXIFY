@@ -18,7 +18,7 @@ function getLevelMeta(level: string) {
 }
 
 interface SuggestedPlansGridProps {
-  suggestedEntries: [string, any[]][];
+  suggestedEntries: [string, Array<{ id: string; name: string }>][];
 }
 
 export default function SuggestedPlansGrid({ suggestedEntries }: SuggestedPlansGridProps) {

@@ -30,6 +30,7 @@ export default function Challenges() {
                   src={c.image}
                   alt={c.alt}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

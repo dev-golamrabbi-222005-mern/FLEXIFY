@@ -1,116 +1,91 @@
-# 📋 FLEXIFY — Executive Project Briefing & Technical Specification
+# 📋 FLEXIFY — Product & Engineering Architecture Specification
 
-> **Document Version:** 2.0.0  
-> **Target Audience:** Technical Recruiters, Engineering Hiring Managers, Solutions Architects, and Product Leads  
-> **Lead Architect / Author:** Full-Stack Software Engineer & Product Designer  
+> **Document Version:** 2.1.0  
 > **Repository:** [FLEXIFY on GitHub](https://github.com/dev-golamrabbi-222005-mern/FLEXIFY)  
-> **Core Stack:** Next.js 16 (App Router), React 19, TypeScript 5.9, MongoDB, Tailwind CSS v4, Pusher Channels, Google Gemini 2.5 Flash
+> **Core Stack:** Next.js 16 (App Router), React 19, TypeScript 5.9, MongoDB Atlas, Tailwind CSS v4, Pusher Channels, Google Gemini 2.5 Flash
 
 ---
 
-## 1. Executive Summary & Product Vision
+## 1. Product Vision & Problem Statement
 
-**FLEXIFY** is a modern, enterprise-grade, multi-tenant fitness SaaS platform engineered to bridge the gap between autonomous AI-guided workouts and certified human coach mentorship.
+Digital fitness tooling often fractures along two extremes: rigid, generic mobile apps that push identical daily workouts regardless of muscle soreness or energy reserves, and bespoke coaching relationships coordinated inefficiently across chat apps and spreadsheets.
 
-Unlike fragmented fitness apps that either provide static, non-adaptive workout templates or expensive 1-on-1 coaching with disconnected messaging channels, FLEXIFY brings **athletes, certified coaches, and platform administrators** into a single, cohesive, real-time ecosystem.
+**FLEXIFY** unifies the entire training workflow into a single multi-tenant SaaS platform built for three core personas:
 
-### Core Value Proposition
-- **For Athletes / Trainees:** Adaptive AI-powered daily workouts (recalibrated in real time according to muscle soreness and energy reserves), rich nutrition tracking with macro analysis, a searchable repository of 867+ illustrated exercises, structured 30-day fitness challenges, and direct interactive access to certified trainers.
-- **For Certified Coaches:** A full practice management portal — onboarding trainees, designing bespoke workout and meal regimens, tracking student adherence and workout volume, conducting live video consultations, managing reviews, and monitoring monthly revenue earnings.
-- **For Platform Administrators:** Complete oversight with role-based governance, coach credential accreditation, user security controls, subscription analytics, content management, and platform-wide broadcast alerts.
+- **Athletes (Trainees):** Adaptive AI workout adjustments tailored to daily readiness, interactive workout interval timers, macro/water tracking, 30-day streak challenges, an 867+ illustrated exercise library, and direct 1-on-1 coach communication.
+- **Certified Coaches:** Practice management tooling to monitor trainee adherence, craft and assign structured workout and nutrition programs, manage consultation schedules, and track recurring revenue.
+- **Platform Administrators:** Governance tools for auditing coach certifications, managing user roles and support inquiries, publishing editorial fitness content, and monitoring subscription analytics.
 
 ---
 
-## 2. Target Personas & Core User Journeys
+## 2. Core User Journeys
 
 ```mermaid
 journey
-    title Core User Journeys Across Platform Roles
-    section Trainee (Athlete)
+    title Multi-Role Platform Workflows
+    section Trainee Onboarding & Training
       Sign up via 50/50 Split Auth: 5: Trainee
-      Fill Fitness Profile & Goals: 4: Trainee
-      Consult Gemini AI Copilot for Soreness: 5: Trainee
+      Select Role & Complete Fitness Profile: 4: Trainee
+      Calibrate Session with Gemini AI Copilot: 5: Trainee
       Execute Workout with Live Rest Timer: 5: Trainee
-      Chat with Assigned Coach via Pusher: 5: Trainee
-    section Certified Coach
-      Apply with Certifications & Pricing: 4: Coach
-      Admin Approves Application: 5: Admin, Coach
-      Review Trainee History & Stats: 5: Coach
-      Assign Tailored Workout & Meal Plans: 5: Coach
-      Track Monthly Earnings & Payouts: 4: Coach
-    section Platform Admin
-      Monitor Platform KPIs & Active Users: 5: Admin
-      Audit & Verify Coach Credentials: 5: Admin
-      Manage Exercises & Content Library: 4: Admin
-      Review Financial Transactions & Revenue: 5: Admin
+      Message Assigned Coach via Pusher: 5: Trainee
+    section Coach Practice Flow
+      Submit Coach Certification Application: 4: Coach
+      Admin Reviews & Approves Credentials: 5: Admin, Coach
+      Track Trainee Adherence & Stats: 5: Coach
+      Assign Custom Workout & Meal Plans: 5: Coach
+      Review Monthly Earnings Ledger: 4: Coach
+    section Platform Governance
+      Monitor Daily KPIs & Active Users: 5: Admin
+      Verify Pending Coach Applications: 5: Admin
+      Manage Exercises, Blogs & FAQs: 4: Admin
+      Oversee Transactions & Plans: 5: Admin
 ```
-
-### Persona 1: The Trainee (Athlete)
-- **Goal:** Reach fitness objectives safely, efficiently, and with measurable daily consistency.
-- **Pain Point:** Lack of personalization; generic workout templates do not account for daily fatigue, muscle soreness, or equipment constraints.
-- **Solution:** 
-  - Consults the **Flexify AI Copilot** before training to receive real-time routine modifications based on scientific sports recovery principles.
-  - Interactive **Rest Timer** with audio cues during intense training intervals.
-  - Searchable **Exercise Library (867+ items)** loaded with sub-second performance.
-  - Seamless communication with assigned coaches via real-time private channels.
-
-### Persona 2: The Certified Fitness Coach
-- **Goal:** Scale remote fitness coaching without losing high-touch personalized client engagement.
-- **Pain Point:** Administrative overload (spreadsheets for workouts, WhatsApp for chats, paper notes for nutrition).
-- **Solution:**
-  - Dedicated **Coach Hub**: Trainee list with status indicators, workout plan builder, meal plan designer, scheduled calendar sessions, and financial ledger tracking client payments.
-  - Real-time instant messaging powered by Pusher Channels.
-
-### Persona 3: The Platform Administrator
-- **Goal:** Maintain ecosystem safety, monitor recurring revenue, and verify coach credentials.
-- **Pain Point:** Low transparency and manual overhead in marketplace quality control.
-- **Solution:**
-  - Comprehensive **Admin Command Center**: Visual KPI dashboards, coach application review queues with approval/rejection workflows, user account management, and financial summaries.
 
 ---
 
-## 3. High-Level System Architecture
+## 3. System Architecture & Request Lifecycle
 
 ```mermaid
 flowchart TD
-    subgraph ClientLayer["Frontend Client Tier (Next.js 16 App Router / React 19)"]
-        Landing["Marketing & Public Showcase (SSR / SSG)"]
+    subgraph ClientLayer["Frontend Client Tier (Next.js 16 / React 19)"]
+        Landing["Marketing & Public Catalog (SSR / SSG)"]
         AuthModule["50/50 Split Auth Layout (/login, /register)"]
         TraineeDash["Trainee Portal (/dashboard/*)"]
-        CoachDash["Coach Management Center (/dashboard/coach-*)"]
-        AdminDash["Admin Command Suite (/dashboard/admin-*)"]
+        CoachDash["Coach Hub (/dashboard/coach-*)"]
+        AdminDash["Admin Control Suite (/dashboard/admin-*)"]
     end
 
-    subgraph SecurityLayer["Edge Security & Request Interception"]
-        MW["Turbopack Middleware (JWT & Route Guards)"]
+    subgraph EdgeSecurity["Edge Proxy & Validation Gateway"]
+        EdgeProxy["Next.js 16 Proxy Guard (src/proxy.ts)"]
+        DemoSandbox["Demo Mutation Sandbox (lib/security/demoGuard.ts)"]
         NoSQLShield["Recursive NoSQL Operator Sanitizer"]
         ReDoSShield["RegEx Metacharacter Escaper"]
-        ZodValidator["Runtime Contract Schema Validator"]
-        RBACGuard["Role-Based Access Enforcement Guard"]
+        ZodValidator["Runtime Zod Contract Validator"]
+        RBACGuard["Role-Based Access Enforcement"]
     end
 
-    subgraph APILayer["Backend Serverless Endpoints (Next.js Node.js Runtime)"]
-        AuthAPI["/api/auth/* (Credentials, 15m Token Reset)"]
-        AiAPI["/api/ai/copilot (Gemini 2.5 Flash + Fallback Engine)"]
-        ChatAPI["/api/coach-users/messages (Pusher Trigger)"]
+    subgraph APILayer["Serverless API Tier (Node.js Runtime)"]
+        AuthAPI["/api/auth/* (NextAuth v4, 15m TTL Reset)"]
+        AiAPI["/api/ai/copilot (Gemini 2.5 Flash + Fallback)"]
+        ChatAPI["/api/coach-users/messages (Pusher Bus)"]
         PaymentAPI["/api/payment/* (SSLCommerz Gateway & IPN)"]
         AdminAPI["/api/admin/* (Protected Analytics & Governance)"]
         ExerciseAPI["/api/exercises (Paginated 867+ Item Catalog)"]
     end
 
-    subgraph ExternalServices["External Microservices & AI Engines"]
-        GeminiEngine["Google Gemini 2.5 Flash API"]
+    subgraph ExternalServices["Cloud Microservices"]
+        GeminiEngine["Google Gemini 2.5 Flash"]
         PusherBus["Pusher WebSockets Event Bus"]
         SSLCommerz["SSLCommerz Payment Gateway"]
     end
 
-    subgraph PersistenceLayer["Data Persistence Tier"]
-        ConnCache["globalThis._mongoClient Connection Pool Cache"]
-        MongoDB[("MongoDB Atlas Enterprise Database")]
+    subgraph PersistenceLayer["Data Persistence"]
+        ConnCache["Singleton Pool Cache (globalThis._mongoClient)"]
+        MongoDB[("MongoDB Atlas Database")]
     end
 
-    ClientLayer --> MW --> SecurityLayer
-    SecurityLayer --> APILayer
+    ClientLayer --> EdgeProxy --> EdgeSecurity --> APILayer
     AiAPI <--> GeminiEngine
     ChatAPI <--> PusherBus
     PaymentAPI <--> SSLCommerz
@@ -119,64 +94,51 @@ flowchart TD
 
 ---
 
-## 4. Key Engineering Feats & Technical Differentiators
+## 4. Key Architectural Decisions & Trade-offs
 
-### A. 100% Component Architecture Decomposition (`< 200` Lines of Code)
-- **Challenge:** Monolithic page files (some exceeding 400-600 lines) led to high cognitive load, merge friction, and re-rendering bottlenecks.
-- **Solution:** Decomposed every single UI view and container in the `src/` directory into isolated single-responsibility subcomponents, custom hooks, and domain constants.
-- **Metric:** **0 files in `src/` exceed 200 lines.** The entire project adheres strictly to modular separation of concerns.
+### A. Strictly Modular Codebase (`< 200` Lines per File)
+- **Context:** Large monolithic page files (400–600+ lines) accumulate state coupling, unnecessary client re-renders, and maintenance friction.
+- **Decision:** Enforced a repository-wide decomposition rule where **every `.ts` and `.tsx` file under `src/` stays strictly under 200 lines**, separating custom hooks, presentation widgets, modal subviews, and static config.
+- **Type Centralization:** Domain models live cleanly inside `src/types/` (`challenges.ts`, `nutrition.ts`, `workout.ts`, `schedule.ts`, `live-sessions.ts`, `admin.ts`, `marketing.ts`, `user.ts`) re-exported through `src/types/index.ts`.
 
-### B. Centralized TypeScript Domain Repository (`src/types/`)
-- Replaced fragmented, page-level inline type definitions with a structured, strongly-typed domain system:
-  - `challenges.ts` — Challenge levels, milestone rules, and completion badges.
-  - `nutrition.ts` — Macro splits (protein/carbs/fats), micronutrients, and daily intake logs.
-  - `workout.ts` — Sets, reps, RPE, rest intervals, and exercise schemas.
-  - `schedule.ts` — Calendar bookings, time slots, and trainee appointments.
-  - `live-sessions.ts` — WebRTC video room links, statuses, and participant manifests.
-  - `admin.ts` — Financial reporting, verification queues, and audit log contracts.
-  - `index.ts` — Central export barrel ensuring unified imports across the application.
+### B. Serverless Real-Time Messaging via Pusher
+- **Trade-off:** Hosting a stateful `Socket.io` WebSocket server alongside Next.js serverless routes leads to dropped sockets and horizontal scaling bottlenecks.
+- **Decision:** Offloaded real-time fanout to Pusher Channels (`role-*` and `user-*` streams) with explicit subscription teardown (`unsubscribe` + `disconnect`), achieving sub-100ms updates with zero server connection state.
 
-### C. Sports-Science AI Copilot with Resilient Fallback (`/api/ai/copilot`)
-- Integrated **Google Gemini 2.5 Flash** using specialized system prompts grounded in sports physiology.
-- Dynamically ingests athlete fatigue metrics (muscle soreness rating and energy reserves) to suggest modified rep tempos, warm-up protocols, or active-recovery mobility alternatives.
-- Engineered a **zero-downtime offline fallback algorithm**: If external AI APIs rate-limit or fail, the system instantly synthesizes deterministic sports-science rules, guaranteeing the athlete is never blocked mid-workout.
+### C. Adaptive AI Copilot with Offline Sports-Science Fallback
+- **Design:** `/api/ai/copilot` feeds athlete soreness and energy inputs to **Google Gemini 2.5 Flash** with domain-calibrated sports-science prompting.
+- **Resilience:** When external AI endpoints experience rate limits or downtime, a deterministic fallback engine calculates physiological intensity modifications locally so athletes always receive safe guidance.
 
-### D. Sub-Second Performance on High-Volume Datasets
-- **Challenge:** The comprehensive exercise database containing 867+ items caused initial render freezes and network delays exceeding 5 seconds.
-- **Solution:** Implemented client-side pagination, debounced multi-criteria filtering (target muscle group, equipment, difficulty), and pre-indexed search tokens.
-- **Result:** Decreased page interaction latency to **< 300ms** with smooth 60fps scrolling and filtering.
+### D. Catalog Scaling for 867+ Exercises
+- **Bottleneck:** Hydrating 867 animated exercise records simultaneously caused 5+ second render delays and layout thrashing.
+- **Solution:** Implemented windowed pagination, debounced multi-criteria filtering (target muscle, equipment, difficulty), and clean React Query cache boundaries, lowering UI interaction latency to `< 300ms`.
 
-### E. Serverless Real-Time Event Bus (Pusher Channels)
-- Avoided the common pitfall of hosting persistent Node.js `Socket.io` servers on serverless edge runtimes.
-- Implemented an event-driven architecture using Pusher channels (`private-chat-{userId}` and `notification-channel`), delivering sub-100ms messaging latency, instant optimistic UI updates, and zero server memory overhead.
-
-### F. Defense-in-Depth Security Matrix
-1. **NoSQL Query Sanitization:** Recursive scanner stripping `$` and `.` operators to prevent MongoDB operator injection.
-2. **ReDoS Mitigation:** Escaping metacharacters in search queries before compiling regular expressions.
-3. **Cryptographic Password Resets:** 15-minute time-to-live (TTL) single-use cryptographic tokens stored in dedicated database collections.
-4. **BSON Type Safety:** `toSafeObjectId` utility preventing malformed hex string crashes.
-5. **Runtime Zod Validation:** Strict payload validation at all API ingress points.
+### E. Multi-Layered Security & Sandbox Governance
+1. **Edge Route Protection (`src/proxy.ts`):** Redirects unauthenticated sessions away from `/dashboard`, `/workouts/start`, `/applycoach`, and `/user-form` before React tree hydration.
+2. **NoSQL Injection & ReDoS Mitigation (`src/lib/security/sanitize.ts`):** Recursively strips `$` operators and `.` key traversal from request bodies, escapes regex metacharacters on search filters, and enforces strict hex `ObjectId` checks (`toSafeObjectId`).
+3. **Demo Sandbox Guard (`src/lib/security/demoGuard.ts`):** Allows full read-only exploration of all three role dashboards and non-destructive AI previews via sandbox demo logins while blocking destructive account, CMS, payment, and user-management mutations (`403 Forbidden`).
+4. **Mass Assignment Prevention:** Strict payload field allowlists on profile updates (`PATCH /api/user/me`) and runtime Zod validation across input routes.
 
 ---
 
 ## 5. Multi-Role Feature Matrix
 
-| Feature Module | Trainee Portal | Coach Portal | Admin Center |
+| Module | Trainee Portal | Coach Portal | Admin Center |
 | :--- | :---: | :---: | :---: |
-| **Personalized Workout Builder** | ✅ Create & Log | ✅ Assign to Clients | 👁️ Audit & Manage |
-| **867+ Exercise Video & GIF Library** | ✅ Browse & Filter | ✅ Insert into Routines | ✅ CRUD Management |
-| **AI Workout & Recovery Copilot** | ✅ Active Access | ➖ | 👁️ Health & Prompt Logs |
-| **Daily Nutrition & Macro Tracking** | ✅ Log & Track | ✅ Create Client Meal Plans | ➖ |
-| **30-Day Fitness Challenges** | ✅ Progress & Streaks | ➖ | ✅ Configure Challenges |
-| **Live 1-on-1 Chat Messaging** | ✅ With Coach | ✅ With All Trainees | ➖ |
-| **Live Video Coaching Sessions** | ✅ Join Room | ✅ Host & Schedule | ➖ |
-| **Financial Ledger & Invoices** | ✅ Subscription Status | ✅ Revenue & Earnings | ✅ Platform Gross / Net |
-| **Credential & Verification Review** | ➖ | ✅ Submit Certifications | ✅ Approve / Reject |
-| **Platform Analytics & Broadcasts** | ➖ | ➖ | ✅ Full Control |
+| **Workout Builder & Session Timer** | ✅ Create & Log | ✅ Assign to Clients | 👁️ Audit Library |
+| **867+ Exercise GIF Catalog** | ✅ Search & Filter | ✅ Add to Plans | ✅ Manage Records |
+| **AI Recovery Copilot** | ✅ Active Calibration | ➖ | 👁️ System Logs |
+| **Nutrition & Macro Tracker** | ✅ Track Daily Intake | ✅ Author Meal Plans | ➖ |
+| **30-Day Fitness Challenges** | ✅ Streaks & Badges | ➖ | ✅ Manage Challenges |
+| **Live 1-on-1 Chat** | ✅ With Coach | ✅ With Trainees | ➖ |
+| **Consultation Scheduling** | ✅ Book & Join | ✅ Manage Calendar | ➖ |
+| **Financial Ledger & Refunds** | ✅ Subscription Status | ✅ Monthly Earnings | ✅ Revenue & Refunds |
+| **Coach Verification Queue** | ➖ | ✅ Submit Credentials | ✅ Approve / Reject |
+| **Editorial Content & Support** | 👁️ Read Articles/FAQs | ➖ | ✅ CRUD & Inquiries |
 
 ---
 
-## 6. Database Collections & Data Architecture
+## 6. Core Data Schema Relationships
 
 ```mermaid
 erDiagram
@@ -193,8 +155,9 @@ erDiagram
         ObjectId _id
         string name
         string email
-        string role "user | coach | admin"
-        string passwordHash
+        string role "user | coach | admin | ''"
+        string password
+        string profileImage
         object fitnessProfile
         date createdAt
     }
@@ -238,31 +201,23 @@ erDiagram
 
 ---
 
-## 7. Local Environment & Verification Commands
+## 7. Local Verification & Build Commands
 
 ```bash
-# 1. Install dependencies
+# Install dependencies
 npm install
 
-# 2. Run static TypeScript compilation (0 errors guaranteed)
-npx tsc --noEmit
-
-# 3. Run security & architectural unit tests
+# Run security, validator, AI, and architecture checks
 node tests/security/sanitize.test.js
+node tests/security/demo_guard.test.js
 node tests/validators/contracts.test.js
 node tests/ai/copilot.test.js
+node tests/ui/settings_decomposition.test.js
 node tests/ui/codebase_optimization.test.js
 node tests/ui/section_spacing.test.js
 
-# 4. Run production build (121 routes pre-rendered & optimized)
+# Run static checks & full production build
+npx tsc --noEmit
+npx eslint src/ --quiet
 npm run build
 ```
-
----
-
-## 8. Summary for Hiring Teams
-
-FLEXIFY stands as concrete proof of modern engineering excellence:
-- **Clean Architecture:** Demonstrates disciplined code hygiene, strict file length standards, and enterprise separation of concerns.
-- **Full-Stack Proficiency:** Integrates complex serverless backends, edge middleware, secure databases, real-time WebSockets, and state-of-the-art Generative AI.
-- **Product-First Mindset:** Balances visual polish (50/50 split auth, responsive breathing room, interactive rest timers) with robust security and performance under heavy data loads.

@@ -10,7 +10,6 @@ import { TabKey, DbUser } from "@/components/dashboard/settings/types";
 import { SettingsHeader } from "@/components/dashboard/settings/SettingsHeader";
 import { SettingsTabsNav } from "@/components/dashboard/settings/SettingsTabsNav";
 import { SettingsHeroProfile } from "@/components/dashboard/settings/SettingsHeroProfile";
-import { ProfilePhotoCard } from "@/components/dashboard/settings/ProfilePhotoCard";
 import { ProfileTab } from "@/components/dashboard/settings/ProfileTab";
 import { FitnessInfoTab } from "@/components/dashboard/settings/FitnessInfoTab";
 import { CoachScheduleTab } from "@/components/dashboard/settings/CoachScheduleTab";
@@ -66,14 +65,7 @@ export default function SettingsPage() {
 
         {/* Right Column: Hero Profile + Active Tab */}
         <div className="lg:col-span-9 space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <div className="md:col-span-2">
-              <SettingsHeroProfile user={dbUser} />
-            </div>
-            <div className="md:col-span-1">
-              <ProfilePhotoCard user={dbUser} onPhotoUpdated={handleRefresh} />
-            </div>
-          </div>
+          <SettingsHeroProfile user={dbUser} onPhotoUpdated={handleRefresh} />
 
           <div className="transition-all duration-200">
             {activeTab === "profile" && (

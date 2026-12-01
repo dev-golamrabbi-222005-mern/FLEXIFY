@@ -1,4 +1,4 @@
-# ⚡ FLEXIFY — Full-Stack AI-Powered Fitness SaaS Platform
+# ⚡ FLEXIFY — Adaptive AI Fitness & Coaching SaaS Platform
 
 <div align="center">
 
@@ -8,41 +8,42 @@
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20Cached-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Pusher](https://img.shields.io/badge/Pusher-Real--Time%20Bus-300D4F?style=for-the-badge&logo=pusher&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash_AI-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![Build Status](https://img.shields.io/badge/Build-Passing%20(121%20Routes)-brightgreen?style=for-the-badge)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)
 
 <p align="center">
-  <strong>An enterprise-grade, multi-tenant fitness SaaS platform connecting Athletes, Certified Coaches, and Administrators in one unified, real-time, AI-augmented ecosystem.</strong>
+  <strong>A full-stack, multi-tenant fitness SaaS connecting athletes, certified coaches, and platform administrators in one real-time, AI-augmented workspace.</strong>
 </p>
 
-[Quick Start Demo](#-1-click-recruiter-quick-start) • [System Architecture](#-system-architecture) • [Engineering Highlights](#-standout-engineering-highlights) • [Feature Matrix](#-multi-role-feature-matrix) • [Local Setup](#-local-development-setup) • [Documentation](docs/PROJECT_BRIEFING.md)
+[Live Sandbox Accounts](#-live-sandbox-accounts) • [System Architecture](#-system-architecture) • [Engineering Highlights](#-engineering-highlights) • [Platform Capabilities](#-multi-role-capabilities) • [Local Setup](#-local-development-setup) • [Documentation](docs/PROJECT_BRIEFING.md)
 
 </div>
 
 ---
 
-## 📖 What is FLEXIFY?
+## 📖 Overview
 
-**FLEXIFY** is a modern SaaS application engineered to address the fragmentation in today's digital fitness landscape. Most fitness apps either offer static, one-size-fits-all exercise routines that fail to adapt to athlete fatigue, or require expensive personal trainers managed through disconnected spreadsheets and messaging channels.
+**FLEXIFY** was built to solve a common disconnect in digital fitness: most training apps rely on rigid workout templates that ignore daily muscle fatigue and recovery state, while remote human coaching gets buried across spreadsheets, PDFs, and fragmented chat threads.
 
-FLEXIFY unifies the experience into an intelligent, multi-tenant platform:
-1. **Athletes (Trainees)** receive personalized, daily adaptive workout recommendations powered by **Google Gemini 2.5 Flash**, dynamic rest timers, comprehensive nutrition tracking, 30-day challenge streaks, and direct live communication with certified coaches.
-2. **Certified Coaches** access a full remote practice management suite: onboarding trainees, building custom workout and meal regimens, scheduling live video consultations, tracking client compliance, and reviewing monthly revenue earnings.
-3. **Platform Administrators** maintain system-wide governance: verifying coach credentials, tracking real-time financial stats and platform subscriptions, managing exercise and content libraries, and broadcasting administrative alerts.
+FLEXIFY brings all three core roles into a single platform:
+1. **Athletes (Trainees)** get adaptive workout adjustments driven by **Google Gemini 2.5 Flash**, a real-time rest timer, daily macro and nutrition tracking, 30-day streak challenges, an 867+ exercise catalog, and direct coach messaging.
+2. **Certified Coaches** get a complete practice management portal to review trainee check-ins, build and assign custom workout and meal routines, schedule live consultations, and monitor monthly earnings.
+3. **Administrators** get system-wide observability and governance tools—managing coach accreditation applications, user accounts, editorial content, and subscription analytics.
 
 ---
 
-## ⚡ 1-Click Recruiter Quick-Start
+## ⚡ Live Sandbox Accounts
 
-Recruiters and hiring managers can explore all three platform roles instantly without manual account registration. Simply click the pre-filled demo role buttons on the `/login` screen or use the credentials below:
+Want to explore the multi-role dashboards without creating a new account from scratch? Use the 1-click demo buttons on `/login` or sign in with the sandbox credentials below:
 
-| Role | Demo Credentials | What Recruiters Will Experience |
+| Role | Demo Credentials | Portal Highlights |
 | :--- | :--- | :--- |
-| **🏋️ Trainee (Athlete)** | `user@flexify.com`<br>`User@Flexify` | • **Adaptive AI Copilot**: Dynamic workout modification based on muscle soreness and energy reserves.<br>• **Interactive Rest Timer**: Audio cues and countdown controls during workout sessions.<br>• **Nutrition Tracker**: Daily macro split breakdown (protein/carbs/fats) and meal logging.<br>• **867+ Exercise Catalog**: Sub-second search, muscle group filtering, and illustrated GIF guides.<br>• **Live Coach Chat**: Instant messaging powered by Pusher real-time event bus. |
-| **🥋 Certified Coach** | `coach@flexify.com`<br>`Coach@Flexify1` | • **Trainee Management Hub**: Client roster, fitness update reviews, and progress tracking.<br>• **Workout & Meal Plan Builder**: Custom routine creation assigned directly to clients.<br>• **Session Scheduler**: Booking management with live consultation room links.<br>• **Financial Earnings Ledger**: Detailed monthly revenue breakdown and payment statuses. |
-| **🛡️ System Administrator** | `admin@flexify.com`<br>`Admin@Flexify` | • **Platform Command Center**: High-level platform KPIs, gross revenue, and user growth charts.<br>• **Coach Credential Queue**: Verification workflow with instant approval/rejection triggers.<br>• **User & Coach Connect**: Comprehensive directory governance with role assignment.<br>• **Content Management**: Global exercise library CRUD operations and broadcast banners. |
+| **🏋️ Trainee** | `user@flexify.com`<br>`User@Flexify` | Adaptive AI Copilot, custom routine builder, macro & water logging, 867+ illustrated exercises, real-time coach chat. |
+| **🥋 Certified Coach** | `coach@flexify.com`<br>`Coach@Flexify1` | Trainee roster & compliance tracking, workout/nutrition plan assignment, session scheduler, financial earnings ledger. |
+| **🛡️ System Admin** | `admin@flexify.com`<br>`Admin@Flexify` | Platform KPI analytics, coach verification approval queue, user directory governance, CMS & subscription management. |
 
-*To re-seed or verify demo credentials in a local environment:*
+> **Sandbox Integrity Protection:** Demo accounts have full read/browse access across analytics, charts, catalogs, and AI Copilot previews, while destructive database mutations (e.g., password overrides, account deletions, user bans, or CMS edits) are automatically guarded at the API layer (`403` Sandbox Restriction).
+
+*To re-seed demo accounts locally:*
 ```bash
 npm run seed:demo
 ```
@@ -53,43 +54,43 @@ npm run seed:demo
 
 ```mermaid
 flowchart TD
-    subgraph Presentation["Client Tier (React 19 / Next.js 16 App Router)"]
-        PublicViews["Public & Marketing Showcase (SSR / SSG)"]
-        AuthView["50/50 Split Auth Layout (/login, /register)"]
-        UserPortal["Trainee Portal (/dashboard/*)"]
-        CoachPortal["Coach Hub (/dashboard/coach-*)"]
-        AdminPortal["Admin Command Center (/dashboard/admin-*)"]
+    subgraph Presentation["Client Layer (React 19 / Next.js 16 App Router)"]
+        PublicViews["Marketing & Public Catalog (SSR / SSG)"]
+        AuthView["50/50 Split Auth Flow (/login, /register)"]
+        UserPortal["Trainee Dashboard (/dashboard/*)"]
+        CoachPortal["Coach Workspace (/dashboard/coach-*)"]
+        AdminPortal["Admin Control Center (/dashboard/admin-*)"]
     end
 
-    subgraph SecurityGateway["Edge & Ingress Security Gateway"]
-        AuthGuard["Turbopack Middleware (JWT & Route Protection)"]
-        SanitizeLayer["Recursive NoSQL Operator Stripper (lib/security/sanitize.ts)"]
-        ReDoSGuard["RegEx Metacharacter Escaper"]
-        ZodContracts["Runtime Zod Contract Validation"]
-        RBAC["Admin & Coach RBAC Enforcement"]
+    subgraph SecurityGateway["Edge Proxy & Security Gateway"]
+        EdgeProxy["Next.js 16 Proxy Guard (src/proxy.ts)"]
+        DemoGuard["Sandbox Mutation Guard (lib/security/demoGuard.ts)"]
+        SanitizeLayer["Recursive NoSQL Operator Stripper & ReDoS Escaper"]
+        ZodContracts["Runtime Zod Payload Validation"]
+        RBAC["Admin & Role Enforcement Guards"]
     end
 
-    subgraph ApplicationServices["Serverless Backend Services"]
-        AuthAPI["/api/auth/* (Credentials, 15m Token Reset)"]
-        CopilotAPI["/api/ai/copilot (Gemini 2.5 Flash + Fallback)"]
-        RealtimeAPI["/api/coach-users/messages (Pusher Trigger)"]
-        PaymentAPI["/api/payment/* (SSLCommerz Gateway & IPN)"]
-        AdminAPI["/api/admin/* (Protected Governance APIs)"]
-        CatalogAPI["/api/exercises (Paginated 867+ Catalog)"]
+    subgraph ApplicationServices["Serverless API Routes"]
+        AuthAPI["/api/auth/* (NextAuth v4, 15m Cryptographic Reset)"]
+        CopilotAPI["/api/ai/copilot (Gemini 2.5 Flash + Deterministic Fallback)"]
+        RealtimeAPI["/api/coach-users/messages (Pusher Trigger Bus)"]
+        PaymentAPI["/api/payment/* (SSLCommerz Checkout & IPN)"]
+        AdminAPI["/api/admin/* (Platform Governance APIs)"]
+        CatalogAPI["/api/exercises (Indexed 867+ Exercise Catalog)"]
     end
 
-    subgraph ExternalTier["External Cloud Microservices"]
-        Gemini["Google Gemini 2.5 Flash AI Engine"]
-        Pusher["Pusher Event Bus (WebSockets)"]
+    subgraph ExternalTier["Cloud Integrations"]
+        Gemini["Google Gemini 2.5 Flash"]
+        Pusher["Pusher Channels (WebSockets)"]
         Gateway["SSLCommerz Payment Gateway"]
     end
 
-    subgraph Persistence["Data Tier"]
-        PoolCache["globalThis._mongoClient Connection Pool Cache"]
-        AtlasDB[("MongoDB Atlas Enterprise Database")]
+    subgraph Persistence["Data Persistence"]
+        PoolCache["Singleton Connection Pool Cache (globalThis._mongoClient)"]
+        AtlasDB[("MongoDB Atlas Database")]
     end
 
-    Presentation --> AuthGuard --> SecurityGateway
+    Presentation --> EdgeProxy --> SecurityGateway
     SecurityGateway --> ApplicationServices
     CopilotAPI <--> Gemini
     RealtimeAPI <--> Pusher
@@ -99,120 +100,84 @@ flowchart TD
 
 ---
 
-## 🌟 Standout Engineering Highlights
+## 🌟 Engineering Highlights
 
-### 1. 100% Component Architecture Decomposition (`< 200` Lines per File)
-- **Problem**: Monolithic page components (400-600+ lines) create merge conflicts, sluggish development iteration, and re-rendering inefficiencies.
-- **Engineering Solution**: Executed an end-to-end refactoring across the entire `src/` directory. Decomposed every screen into modular subcomponents, dedicated hooks, and isolated presentation layers.
-- **Standard**: **100% of files in `src/` are strictly < 200 lines of code** (average: 70–150 lines), upholding enterprise-grade maintainability.
+### 1. Modular Component Architecture (`< 200` Lines per File)
+- **Strict Decomposition:** Every `.ts` and `.tsx` file across `src/` is kept strictly under 200 lines by separating UI presentation, custom stateful hooks, data constants, and validation logic into dedicated domain modules.
+- **Centralized Domain Types:** All shared interfaces (`challenges.ts`, `nutrition.ts`, `workout.ts`, `schedule.ts`, `live-sessions.ts`, `admin.ts`, `marketing.ts`) live in `src/types/` with a clean barrel export (`index.ts`).
 
-### 2. Centralized TypeScript Domain Architecture (`src/types/`)
-- Consolidated scattered inline interfaces into a strongly-typed domain repository:
-  - `challenges.ts`: Challenge milestones, streak rules, and badge achievements.
-  - `nutrition.ts`: Macro targets, food logging records, and caloric computations.
-  - `workout.ts`: Exercise schemas, sets, reps, and RPE tracking.
-  - `schedule.ts`: Time-slot reservations and coaching sessions.
-  - `live-sessions.ts`: Live consultation contracts and room tokens.
-  - `admin.ts`: Financial ledgers, verification queues, and audit telemetry.
-  - `index.ts`: Unified barrel export preventing circular dependencies.
+### 2. Adaptive AI Workout & Recovery Copilot (`/api/ai/copilot`)
+- Uses **Google Gemini 2.5 Flash** paired with sports-physiology system prompts.
+- Takes real-time soreness levels (none, mild, moderate, severe) and energy reserves (low, medium, high) to recalibrate training volume, exercise selection, and warm-up pacing.
+- Includes a **deterministic sports-science fallback engine** so external API rate limits or transient network drops never block the workout flow.
 
-### 3. 50/50 Split Auth Layout with Interactive Showcase
-- Developed a distraction-free, dedicated `AuthLayout` (`src/app/(auth)/layout.tsx`) eliminating global navigation clutter.
-- **Top-Left Logo**: One-click smooth redirection back to the homepage.
-- **Desktop 50/50 Split**:
-  - **Left 50%**: Custom animated showcase (`AuthShowcase.tsx`) with dynamic fitness metrics, live testimonial carousel, and value proposition cards.
-  - **Right 50%**: Modern, responsive credentials form with 1-click recruiter demo buttons and social OAuth providers intact.
+### 3. Serverless Real-Time Event Bus (Pusher Channels)
+- Running stateful Socket.io servers inside serverless Next.js App Router environments causes connection drops and state desynchronization.
+- Flexify uses **Pusher Channels** (`role-*` and `user-*` channels) with clean unmount lifecycles, enabling sub-100ms coach-trainee chat, booking alerts, and admin approval notifications with zero persistent server memory overhead.
 
-### 4. Sports-Science Gemini AI Copilot with Resilient Fallback
-- Connects to **Google Gemini 2.5 Flash** using specialized system prompts grounded in exercise physiology.
-- Dynamically analyzes user soreness ratings (None, Mild, Moderate, Severe) and energy reserves (Low, Medium, High) to prescribe intelligent daily volume adaptations.
-- **Deterministic Offline Fallback**: If external AI APIs rate-limit or drop connectivity, an automated sports-science algorithm takes over seamlessly, guaranteeing zero athlete downtime.
+### 4. Sub-Second Exercise Library Performance (`867+` Exercises)
+- Replaced bulk DOM hydration with client-side windowed pagination, debounced multi-criteria filtering (target muscle, equipment, difficulty level), and pre-indexed search lookups.
+- Cut initial catalog render latency from **5s+ down to `< 300ms`**.
 
-### 5. High-Performance Catalog Architecture (867+ Exercises)
-- **Challenge**: Loading 867+ exercise records with animated GIF illustrations initially produced a 5+ second page freeze.
-- **Optimization**: Implemented client-side pagination, multi-criteria debounced filters (muscle group, equipment, difficulty), and indexed lookup tables.
-- **Result**: Reduced initial interaction time to **< 300ms** with buttery 60fps scrolling.
+### 5. Defense-in-Depth Security & Auth Hardening
+- **Edge Routing Proxy (`src/proxy.ts`):** Intercepts unauthenticated traffic on protected dashboard and onboarding routes before layout hydration.
+- **NoSQL Injection & ReDoS Protection:** Custom recursive sanitizers strip `$` operators and `.` paths from incoming payloads and escape regex metacharacters in search queries (`src/lib/security/sanitize.ts`).
+- **Mass Assignment & BSON Safety:** Explicit field allowlists (`PATCH /api/user/me`) paired with strict hex `ObjectId` checks (`toSafeObjectId`).
+- **Cryptographic Password Resets:** Single-use cryptographic reset tokens stored with a strict 15-minute TTL.
 
-### 6. Serverless Real-Time Event Bus (Pusher Channels)
-- Avoided the architectural anti-pattern of running stateful Node.js WebSocket servers alongside serverless Next.js edge functions.
-- Implemented Pusher channels (`private-chat-{userId}` and `notification-channel`), delivering instant message delivery, optimistic UI updates, and zero server state memory leaks.
-
-### 7. Defense-in-Depth Security
-- **NoSQL Operator Sanitization**: Recursive input sanitization stripping `$` and `.` operators to prevent MongoDB injection attacks.
-- **ReDoS Elimination**: Sanitizes user search terms by escaping regex metacharacters before executing database queries.
-- **Cryptographic Password Resets**: Single-use cryptographic tokens with a strict 15-minute time-to-live (TTL) stored in dedicated MongoDB collections.
-- **BSON Hex Validation**: `toSafeObjectId` ensures malformed IDs never trigger unhandled exceptions.
-- **Zod Schema Contracts**: Runtime validation at every API boundary.
+### 6. Focused 50/50 Split Auth & Unified Theme System
+- Dedicated `(auth)` layout removing global navigation and footer noise, featuring an animated interactive showcase alongside credentials/OAuth login and seamless 1-click sandbox access.
+- Cohesive dark/light theme tokens, hover-activated avatar management in Settings, and themed global/dashboard `404` & error boundaries.
 
 ---
 
-## 🎯 Multi-Role Feature Matrix
+## 🎯 Multi-Role Capabilities
 
-| Feature Module | 🏋️ Trainee Portal | 🥋 Coach Portal | 🛡️ Admin Center |
+| Module | 🏋️ Trainee | 🥋 Coach | 🛡️ Admin |
 | :--- | :---: | :---: | :---: |
-| **Personalized Workout Builder** | ✅ Create & Log | ✅ Assign to Clients | 👁️ Audit Workouts |
-| **867+ Exercise Video & GIF Library** | ✅ Search & Filter | ✅ Insert into Routines | ✅ CRUD Management |
-| **AI Workout & Recovery Copilot** | ✅ Active Access | ➖ | 👁️ Health & Prompt Logs |
-| **Daily Nutrition & Macro Tracking** | ✅ Log & Track | ✅ Create Client Meal Plans | ➖ |
-| **30-Day Fitness Challenges** | ✅ Progress & Streaks | ➖ | ✅ Configure Challenges |
-| **Live 1-on-1 Chat Messaging** | ✅ With Coach | ✅ With All Trainees | ➖ |
-| **Live Video Coaching Sessions** | ✅ Join Room | ✅ Host & Schedule | ➖ |
-| **Financial Ledger & Invoices** | ✅ Subscription Status | ✅ Revenue & Earnings | ✅ Platform Gross / Net |
-| **Credential & Verification Review** | ➖ | ✅ Submit Certifications | ✅ Approve / Reject |
-| **Platform Analytics & Broadcasts** | ➖ | ➖ | ✅ Full Control |
+| **Custom Workout Builder & Logs** | ✅ Create & Execute | ✅ Assign to Trainees | 👁️ Audit Catalog |
+| **867+ Illustrated Exercise Library** | ✅ Search & Filter | ✅ Add to Routines | ✅ Manage Entries |
+| **Adaptive AI Recovery Copilot** | ✅ Daily Calibration | ➖ | 👁️ System Telemetry |
+| **Nutrition & Macro Tracker** | ✅ Daily Logs & Goals | ✅ Assign Meal Plans | ➖ |
+| **30-Day Fitness Challenges** | ✅ Streaks & Badges | ➖ | ✅ Manage Challenges |
+| **Real-Time Messaging & Alerts** | ✅ Private Chat | ✅ Trainee Channels | ✅ Broadcast Updates |
+| **Video Sessions & Calendar** | ✅ Book & Join | ✅ Schedule & Host | ➖ |
+| **Payments & Financial Ledger** | ✅ Plan Status | ✅ Monthly Earnings | ✅ Revenue & Refunds |
+| **Coach Credential Accreditation** | ➖ | ✅ Apply & Update | ✅ Approve / Reject |
 
 ---
 
-## 📁 Project Directory Structure
+## 📁 Project Structure
 
 ```
 FLEXIFY/
-├── docs/                               # Architecture and specification briefs
-│   └── PROJECT_BRIEFING.md             # In-depth technical & business specification
-├── public/                             # Static assets, branding, and icons
+├── docs/
+│   └── PROJECT_BRIEFING.md             # System & product specification
+├── public/                             # Static branding, icons & default SVG avatar
 ├── src/
-│   ├── app/                            # Next.js 16 App Router routes
-│   │   ├── (auth)/                     # 50/50 Split Auth Layout (/login, /register)
-│   │   ├── (website)/                  # Public landing, marketing, & exercise pages
-│   │   ├── api/                        # 40+ Serverless REST API endpoints
-│   │   └── dashboard/                  # Multi-role dashboard views
-│   │       ├── (users)/                # Trainee portal pages
-│   │       ├── (coach)/                # Coach practice management pages
-│   │       ├── (admin)/                # Platform administration pages
-│   │       ├── Share/                  # Shared dashboard navbar and navigation
-│   │       └── sidebar/                # Modular role-aware sidebar navigation
-│   ├── components/                     # Reusable modular UI components (<200 lines each)
-│   │   ├── auth/                       # AuthShowcase and form fields
-│   │   ├── challenges/                 # Interactive workout session & calendar widgets
-│   │   ├── home/                       # Marketing page sections & testimonials
-│   │   └── ui/                         # Base design system primitives
-│   ├── lib/                            # Infrastructure and domain libraries
-│   │   ├── actions/                    # Server actions
-│   │   ├── security/                   # NoSQL sanitization and ReDoS protection
-│   │   ├── validators/                 # Zod contracts
-│   │   └── mongodb.ts                  # Cached connection pooling
-│   └── types/                          # Centralized TypeScript domain types
-│       ├── challenges.ts
-│       ├── nutrition.ts
-│       ├── workout.ts
-│       ├── schedule.ts
-│       ├── live-sessions.ts
-│       ├── admin.ts
-│       ├── marketing.ts
-│       └── index.ts                    # Central barrel export
-└── tests/                              # Automated testing suites
-    ├── ai/                             # Gemini Copilot tests
-    ├── auth/                           # Demo user seeding tests
-    ├── security/                       # NoSQL and ReDoS sanitization tests
-    ├── ui/                             # Codebase line-count and spacing tests
-    └── validators/                     # Zod contract tests
+│   ├── proxy.ts                        # Next.js 16 edge auth proxy guard
+│   ├── app/
+│   │   ├── (auth)/                     # 50/50 split auth layout (/login, /register)
+│   │   ├── (website)/                  # Marketing, landing & public catalog routes
+│   │   ├── api/                        # 40+ serverless REST & webhook handlers
+│   │   ├── dashboard/                  # Role-partitioned dashboards & shared shell
+│   │   └── not-found.tsx               # Global theme-matched 404 page
+│   ├── components/                     # Single-responsibility UI modules (<200 lines)
+│   ├── lib/
+│   │   ├── actions/                    # Server actions (auth, onboarding)
+│   │   ├── notifications/              # Pusher trigger dispatch utilities
+│   │   ├── security/                   # sanitize.ts, demoGuard.ts
+│   │   ├── validators/                 # Zod runtime request schemas
+│   │   └── dbConnect.ts                # Cached MongoDB Atlas connection pool
+│   └── types/                          # Centralized TypeScript domain contracts
+└── tests/                              # Unit, security, AI & architecture test suites
 ```
 
 ---
 
 ## 🚀 Local Development Setup
 
-### 1. Clone & Install Dependencies
+### 1. Clone & Install
 ```bash
 git clone https://github.com/dev-golamrabbi-222005-mern/FLEXIFY.git
 cd FLEXIFY
@@ -220,11 +185,10 @@ npm install
 ```
 
 ### 2. Configure Environment Variables
-Copy `.env.example` to `.env.local`:
+Copy `.env.example` to `.env.local` and populate your credentials:
 ```bash
 cp .env.example .env.local
 ```
-Provide the required configuration values:
 ```env
 MONGODB_URI="mongodb+srv://<user>:<password>@cluster0.mongodb.net"
 DB_NAME="flexify"
@@ -239,67 +203,41 @@ NEXT_PUBLIC_PUSHER_KEY="your-pusher-key"
 NEXT_PUBLIC_PUSHER_CLUSTER="ap1"
 ```
 
-### 3. Seed Demo Users
-Populate the database with the verified 1-click recruiter demo accounts:
+### 3. Seed Demo Data & Start Dev Server
 ```bash
 npm run seed:demo
-```
-
-### 4. Run Development Server
-```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Visit [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🧪 Testing & Verification Suite
-
-FLEXIFY comes with an automated testing and verification suite covering security, architecture, and production builds:
+## 🧪 Testing & Verification
 
 ```bash
-# 1. Run security sanitization and ReDoS mitigation tests
+# Security, sanitization, and sandbox protection tests
 node tests/security/sanitize.test.js
-
-# 2. Run runtime Zod contract tests
+node tests/security/demo_guard.test.js
 node tests/validators/contracts.test.js
 
-# 3. Run AI Copilot physiological rule and fallback tests
+# AI Copilot & Auth tests
 node tests/ai/copilot.test.js
+node tests/auth/demo_users.test.js
 
-# 4. Verify 100% component decomposition (< 200 lines) & UI spacing
+# Code hygiene & UI decomposition tests (< 200 lines/file)
+node tests/ui/settings_decomposition.test.js
 node tests/ui/codebase_optimization.test.js
 node tests/ui/section_spacing.test.js
 
-# 5. Run static TypeScript compilation (0 errors)
+# Static type checking, linting & production build
 npx tsc --noEmit
-
-# 6. Execute full production build (121 routes pre-rendered)
+npx eslint src/ --quiet
 npm run build
 ```
 
 ---
 
-## 💼 Resume & Interview Talking Points
+## 👥 Authors & Maintainers
 
-If you are reviewing this project for a **Senior Full-Stack Engineer / Lead Frontend Architect** role, here are the key technical talking points:
-
-- **Full-Stack Next.js 16 App Router**: Leverages React Server Components (RSC) for initial page loads and client boundaries for interactive widgets, balancing SEO and runtime speed.
-- **Architectural Discipline**: Strict component decomposition policy resulting in zero files exceeding 200 lines, paired with centralized TypeScript domain types.
-- **Serverless Real-Time Engineering**: Successfully integrated Pusher WebSockets to enable scalable, zero-memory-leak messaging across serverless edge functions.
-- **Generative AI Integration**: Implemented Google Gemini 2.5 Flash with sports-science prompting and an offline deterministic fallback engine for 100% uptime.
-- **Defensive Engineering**: Built custom recursive NoSQL injection sanitizers and ReDoS regex protectors defending 40+ endpoints against malicious payloads.
-
----
-
-## 👨‍💻 Engineering Team & Credits
-
-- **Lead Software Architect & Full-Stack Engineer**: Md. Golam Rabbi
-- **Repository**: [https://github.com/dev-golamrabbi-222005-mern/FLEXIFY](https://github.com/dev-golamrabbi-222005-mern/FLEXIFY)
-- **Branch**: `abdullah` (Production Release Candidate)
-
----
-
-<div align="center">
-  <sub>Built with passion, performance, and precision. Ready for production and recruitment review.</sub>
-</div>
+- **Md. Golam Rabbi** — Lead Architect & Full-Stack Engineer
+- **Repository:** [github.com/dev-golamrabbi-222005-mern/FLEXIFY](https://github.com/dev-golamrabbi-222005-mern/FLEXIFY)

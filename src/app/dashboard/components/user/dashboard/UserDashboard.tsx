@@ -71,7 +71,7 @@ export default function UserDashboard({ name }: { name: string }) {
         isOpen={isGoalModalOpen}
         onClose={() => setIsGoalModalOpen(false)}
         onSelect={handleSetGoal}
-        routines={formattedRoutines as any}
+        routines={formattedRoutines}
         defaultPackages={defaultPackages}
       />
     </div>

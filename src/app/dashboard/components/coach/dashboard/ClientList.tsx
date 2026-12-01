@@ -22,11 +22,12 @@ interface Client {
 const ClientList = () => {
   const { data: session } = useSession();
   const { data: upcomingSessions = [] } = useQuery<Client[]>({
-    queryKey: ["upcomingSessions"],
+    queryKey: ["upcomingSessions", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/sessions/upcoming?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   const formatTime12h = (time24: string) => {

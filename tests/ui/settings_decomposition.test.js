@@ -10,7 +10,6 @@ const expectedFiles = [
   "SettingsHeader.tsx",
   "SettingsTabsNav.tsx",
   "SettingsHeroProfile.tsx",
-  "ProfilePhotoCard.tsx",
   "ProfileTab.tsx",
   "FitnessInfoTab.tsx",
   "CoachScheduleTab.tsx",
@@ -32,11 +31,19 @@ for (const file of expectedFiles) {
   );
 }
 
-assert(fs.existsSync(pagePath), "Settings page.tsx must exist");
-const pageLines = fs.readFileSync(pagePath, "utf-8").split("\n").length;
 assert(
-  pageLines <= 200,
-  `Settings page.tsx has ${pageLines} lines, exceeding strict 200 line maximum`
+  !fs.existsSync(path.join(settingsDir, "ProfilePhotoCard.tsx")),
+  "Redundant ProfilePhotoCard.tsx should be removed"
 );
 
-console.log("✓ All settings components exist and are strictly <= 200 lines!");
+const pageContent = fs.readFileSync(pagePath, "utf-8");
+assert(!pageContent.includes("ProfilePhotoCard"), "settings/page.tsx must not render ProfilePhotoCard");
+assert(pageContent.split("\n").length <= 200, "Settings page.tsx must be <= 200 lines");
+
+const heroContent = fs.readFileSync(path.join(settingsDir, "SettingsHeroProfile.tsx"), "utf-8");
+assert(
+  heroContent.includes("group-hover:opacity-100") && heroContent.includes("ImageUpload"),
+  "SettingsHeroProfile must support hover avatar photo upload"
+);
+
+console.log("✓ Settings components verified: hover upload integrated, all files <= 200 lines!");

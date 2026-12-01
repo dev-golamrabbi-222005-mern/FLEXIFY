@@ -17,11 +17,12 @@ const ClientProgressChart = () => {
   const { data: session } = useSession();
   // 2. Add the <ClientProgress[]> type to useQuery
   const { data: clients = [] } = useQuery<ClientProgress[]>({
-    queryKey: ["clients"],
+    queryKey: ["clients", session?.user?.id],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/coach-users?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   return (

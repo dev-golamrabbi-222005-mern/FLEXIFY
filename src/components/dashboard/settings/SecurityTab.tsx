@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Shield, KeyRound, Loader2, Save } from "lucide-react";
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import { toast } from "react-toastify";
 import { SettingsTabProps } from "./types";
 
@@ -33,8 +33,11 @@ export function SecurityTab({}: SettingsTabProps) {
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } catch {
-      toast.error("Failed to change password. Please check your current password.");
+    } catch (err) {
+      const msg =
+        (err as AxiosError<{ message?: string }>)?.response?.data?.message ||
+        "Failed to change password. Please check your current password.";
+      toast.error(msg);
     } finally {
       setIsUpdating(false);
     }

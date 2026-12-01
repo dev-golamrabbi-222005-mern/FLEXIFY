@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
+import { getApiErrorMessage } from "@/lib/apiError";
 import SubscriptionPlansGrid, { PlanItem } from "@/components/dashboard/admin/SubscriptionPlansGrid";
 import TransactionsTable, { Transaction } from "@/components/dashboard/admin/TransactionsTable";
 
@@ -20,7 +21,7 @@ export default function PaymentsSubscriptionsPage() {
       queryClient.invalidateQueries({ queryKey: ["admin-plans"] });
       toast.success("Plan updated successfully!");
     },
-    onError: () => toast.error("Failed to update the plan."),
+    onError: (err) => toast.error(getApiErrorMessage(err, "Failed to update the plan.")),
   });
 
   const { data: plans, isLoading: plansLoading } = useQuery<PlanItem[]>({
@@ -39,7 +40,7 @@ export default function PaymentsSubscriptionsPage() {
       queryClient.invalidateQueries({ queryKey: ["admin-payments"] });
       toast.success("The payment has been marked as refunded.");
     },
-    onError: () => toast.error("Something went wrong while processing the refund."),
+    onError: (err) => toast.error(getApiErrorMessage(err, "Something went wrong while processing the refund.")),
   });
 
   const handleEdit = (plan: PlanItem) => {

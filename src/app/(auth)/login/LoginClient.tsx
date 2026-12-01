@@ -2,7 +2,7 @@
 
 import { useState, FormEvent, JSX } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import SocialButtons from "@/components/auth/SocialButtons";
 import { toast } from "react-toastify";
@@ -12,7 +12,6 @@ import { LoginFormFields } from "@/components/auth/LoginFormFields";
 export default function LoginClient(): JSX.Element {
   const [isMockLoading, setIsMockLoading] = useState(false);
   const params = useSearchParams();
-  const router = useRouter();
   const callbackUrl = params.get("callbackUrl") ?? "/";
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -35,7 +34,7 @@ export default function LoginClient(): JSX.Element {
 
     if (result?.ok) {
       await toast.success("Welcome back!");
-      router.push("/dashboard");
+      window.location.assign("/dashboard");
     } else {
       toast.error(result?.error || "Invalid credentials. Please try again.");
     }
@@ -52,8 +51,8 @@ export default function LoginClient(): JSX.Element {
       });
 
       if (result?.ok) {
-        toast.success("Mock Login Successful!");
-        router.push("/dashboard");
+        toast.success("Demo Login Successful!");
+        window.location.assign("/dashboard");
       } else {
         toast.error(result?.error || "User not found. Please try again.");
       }

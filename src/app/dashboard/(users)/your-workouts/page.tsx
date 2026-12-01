@@ -9,14 +9,19 @@ import WorkoutQuickStats from "@/components/dashboard/workouts/WorkoutQuickStats
 import SuggestedPlansGrid from "@/components/dashboard/workouts/SuggestedPlansGrid";
 import CustomRoutinesGrid from "@/components/dashboard/workouts/CustomRoutinesGrid";
 
+interface WorkoutExerciseSummary {
+  id: string;
+  name: string;
+}
+
 interface SuggestedPlans {
-  [level: string]: any[];
+  [level: string]: WorkoutExerciseSummary[];
 }
 
 interface Routine {
   _id: string;
   planName: string;
-  exercises: any[];
+  exercises: WorkoutExerciseSummary[];
   createdAt: string;
 }
 

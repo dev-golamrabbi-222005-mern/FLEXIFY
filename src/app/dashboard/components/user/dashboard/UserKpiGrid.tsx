@@ -8,9 +8,15 @@ import { UserProfileResponse } from "@/types/user";
 import { WorkoutLog, WeeklyStat } from "@/components/user/workout";
 
 interface UserKpiGridProps {
-  nutritionData: any;
+  nutritionData?: {
+    meals?: Record<string, MealSection>;
+    waterIntake?: number;
+  } | null;
   userData?: UserProfileResponse;
-  streakData: any;
+  streakData?: {
+    currentStreak?: number;
+    totalStreak?: number;
+  } | null;
   recentLogs: WorkoutLog[];
   weeklyData: WeeklyStat[];
 }

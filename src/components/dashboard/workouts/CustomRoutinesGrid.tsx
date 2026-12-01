@@ -9,7 +9,7 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 export interface CustomRoutineItem {
   _id: string;
   planName: string;
-  exercises: any[];
+  exercises: Array<{ id: string; name: string }>;
   createdAt: string;
 }
 

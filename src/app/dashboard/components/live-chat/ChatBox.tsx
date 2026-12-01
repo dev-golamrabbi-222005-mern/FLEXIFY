@@ -4,7 +4,7 @@ import Pusher from "pusher-js";
 import api from "@/lib/axios";
 import { Send, Edit2, Trash2, X, Check, ArrowUpCircle } from "lucide-react";
 
-interface IMessage {
+export interface IMessage {
   id: string;
   senderId: string;
   text: string;

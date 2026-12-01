@@ -78,8 +78,8 @@ export default function Navbar() {
         <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle />
 
-          <motion.button
-            className="hidden md:flex btn-primary font-semibold shadow-xl py-2 cursor-pointer"
+          <motion.div
+            className="hidden md:flex"
             whileHover={{
               scale: 1.05,
               boxShadow: "0 10px 40px rgba(16,185,129,0.3)",
@@ -87,11 +87,22 @@ export default function Navbar() {
             whileTap={{ scale: 0.95 }}
           >
             {isLoggedIn ? (
-              <span onClick={() => signOut()}>Logout</span>
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className="btn-primary font-semibold shadow-xl py-2 cursor-pointer"
+              >
+                Logout
+              </button>
             ) : (
-              <Link href="/login">Get Started</Link>
+              <Link
+                href="/login"
+                className="btn-primary font-semibold shadow-xl py-2 cursor-pointer"
+              >
+                Get Started
+              </Link>
             )}
-          </motion.button>
+          </motion.div>
 
           <button
             className="md:hidden text-2xl p-1 transition-colors cursor-pointer"
@@ -109,7 +120,7 @@ export default function Navbar() {
         links={allLinks}
         pathname={pathname}
         isLoggedIn={isLoggedIn}
-        onSignOut={() => signOut()}
+        onSignOut={() => signOut({ callbackUrl: "/" })}
       />
     </nav>
   );

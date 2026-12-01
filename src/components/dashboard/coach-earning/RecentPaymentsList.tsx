@@ -26,8 +26,8 @@ export default function RecentPaymentsList({ payments }: RecentPaymentsListProps
           <div key={i} className="flex items-center justify-between p-2">
             <div className="flex items-center gap-3">
               <Image
-                src={p?.user?.imageUrl || "/default-avatar.png"}
-                alt={p?.user?.name}
+                src={p?.user?.imageUrl || "/default-avatar.svg"}
+                alt={p?.user?.name || "User"}
                 width={40}
                 height={40}
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-[var(--primary-light)] text-[var(--primary)] text-xs font-bold"

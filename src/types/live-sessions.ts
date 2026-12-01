@@ -28,5 +28,5 @@ export interface LiveSession {
 export interface SocketUpdatePayload {
   sessionId: string;
   type: "message" | "join" | "leave" | "status";
-  data: any;
+  data: Record<string, unknown>;
 }

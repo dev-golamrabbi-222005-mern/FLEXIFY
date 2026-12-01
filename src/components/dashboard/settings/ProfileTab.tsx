@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { User, Save, Loader2 } from "lucide-react";
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import { toast } from "react-toastify";
 import { SettingsTabProps } from "./types";
 
@@ -27,8 +27,11 @@ export function ProfileTab({ user, onSaveSuccess }: SettingsTabProps) {
       await axios.patch("/api/user/me", form);
       toast.success("Profile updated successfully!");
       if (onSaveSuccess) onSaveSuccess();
-    } catch {
-      toast.error("Failed to update profile.");
+    } catch (err) {
+      const msg =
+        (err as AxiosError<{ message?: string }>)?.response?.data?.message ||
+        "Failed to update profile.";
+      toast.error(msg);
     } finally {
       setIsSaving(false);
     }

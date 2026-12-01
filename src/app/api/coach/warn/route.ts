@@ -1,31 +1,37 @@
+import { requireAdmin } from "@/lib/adminGuard";
 import { dbConnect } from "@/lib/dbConnect";
-import { ObjectId } from "mongodb";
+import { guardDemoMutation } from "@/lib/security/demoGuard";
+import { toSafeObjectId } from "@/lib/security/sanitize";
 import { NextRequest, NextResponse } from "next/server";
 
-export const PATCH = async(req: NextRequest) => {
-    try {
-        const body = await req.json();
-        const coaches = await dbConnect("coaches");
-        await coaches.updateOne(
-            {
-                _id: new ObjectId(body.id)
-            },
-            {
-                $set: {
-                    status: body.status,
-                }
-            }
-        );
+export const PATCH = async (req: NextRequest) => {
+  const auth = await requireAdmin();
+  if (!auth.authorized) return auth.response!;
 
-        return NextResponse.json(
-            { success: true },
-            { status: 200 },
-        );
+  const demoBlocked = guardDemoMutation(auth.session?.user?.email);
+  if (demoBlocked) return demoBlocked;
+
+  try {
+    const body = await req.json();
+    const safeId = toSafeObjectId(body.id);
+    if (!safeId || !body.status) {
+      return NextResponse.json(
+        { success: false, message: "Invalid coach ID or status" },
+        { status: 400 }
+      );
     }
-    catch(error){
-        return NextResponse.json(
-            { success: false },
-            { status: 200 },
-        );
-    }
-}
+
+    const coaches = await dbConnect("coaches");
+    await coaches.updateOne(
+      { _id: safeId },
+      { $set: { status: body.status, updatedAt: new Date() } }
+    );
+
+    return NextResponse.json({ success: true }, { status: 200 });
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "Failed to update coach status" },
+      { status: 500 }
+    );
+  }
+};

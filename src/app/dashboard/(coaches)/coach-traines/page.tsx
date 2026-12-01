@@ -32,11 +32,12 @@ export default function CoachTrainees() {
 
   // 2. Add <Trainee[]> to useQuery
   const { data: trainees = [] } = useQuery<Trainee[]>({
-    queryKey: ["trainees", search, selectedDays],
+    queryKey: ["trainees", session?.user?.id, search, selectedDays],
     queryFn: async () => {
       const res = await axios.get(`/api/coach/coach-users?coachId=${session?.user?.id}`);
       return res.data;
     },
+    enabled: !!session?.user?.id,
   });
 
   // Filter by date range and search
